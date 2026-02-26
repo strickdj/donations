@@ -1,9 +1,13 @@
 <?php
 
 use App\Models\Campaign;
+use App\Models\Donation;
 use App\Models\Donor;
+use App\PaymentType;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -122,4 +126,74 @@ Route::delete('/campaigns/{id}', function (Request $request, $id) {
     $campaign->delete();
 
     return response('', 204);
+});
+
+/**
+ * Create new donation
+ */
+Route::post('/donations', function (Request $request) {
+    $validated = $request->validate([
+        'donor_id' => 'required|exists:donors,id',
+        'campaign_id' => 'nullable|exists:campaigns,id',
+        'amount' => 'required|integer|min:1',
+        'method' => ['required', Rule::enum(PaymentType::class)],
+    ]);
+
+    $donation = new Donation;
+    $donation->amount = $validated['amount'];
+    $donation->method = $validated['method'];
+    $donation->donor()->associate($validated['donor_id']);
+
+    if ($request->has('campaign_id')) {
+        $campaign = Campaign::findOrFail($validated['campaign_id']);
+        if (! $campaign->is_active) {
+            throw ValidationException::withMessages([
+                'campaign_id' => ['The campaign_id is not active.'],
+            ]);
+        }
+        $donation->campaign()->associate($validated['campaign_id']);
+    }
+
+    $donation->save();
+
+    return $donation->toJson();
+});
+
+/**
+ * Top 5 Donors in the last 30 days
+ */
+Route::get('/donors-top', function (Request $request) {
+    $topDonors = DB::table('donations')
+        ->join('donors', 'donors.id', '=', 'donations.donor_id')
+        ->where('donations.received_at', '>=', now()->subDays(30))
+        ->select(
+            'donors.id',
+            'donors.name',
+            'donors.email',
+            DB::raw('SUM(donations.amount) as total_donated_cents')
+        )
+        ->groupBy('donors.id')
+        ->orderByDesc('total_donated_cents')
+        ->limit(5)
+        ->get();
+
+    return $topDonors;
+});
+
+/**
+ * Total donated by campaign
+ */
+Route::get('/total-by-campaign', function (Request $request) {
+    $total = DB::table('donations')
+        ->whereNotNull('donations.campaign_id')
+        ->select(
+            'donations.campaign_id',
+            DB::raw('SUM(donations.amount) as total_donated_cents')
+        )
+        ->groupBy('donations.campaign_id')
+        ->orderByDesc('total_donated_cents')
+        ->limit(5)
+        ->get();
+
+    return $total;
 });

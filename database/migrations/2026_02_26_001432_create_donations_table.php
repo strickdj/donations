@@ -20,6 +20,10 @@ return new class extends Migration
             $table->timestamp('received_at');
             $table->timestamp('updated_at');
         });
+
+        Schema::table('donations', function (Blueprint $table) {
+            $table->index('received_at');
+        });
     }
 
     /**

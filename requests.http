@@ -62,3 +62,37 @@ Accept: application/json
 ### DELETE campaign by id
 DELETE http://localhost:8000/api/campaigns/2
 Accept: application/json
+
+
+### POST donations
+POST http://localhost:8000/api/donations
+Content-Type: application/json
+Accept: application/json
+
+{
+    "donor_id":  1,
+    "campaign_id": 1,
+    "amount": 3999,
+    "method": "CARD"
+}
+
+### POST donations without campaign
+POST http://localhost:8000/api/donations
+Content-Type: application/json
+Accept: application/json
+
+{
+    "donor_id":  1,
+    "amount": 2929,
+    "method": "CARD"
+}
+
+### GET top 5 donors in the last 30 days
+GET http://localhost:8000/api/donors-top
+Accept: application/json
+
+
+### GET total donations by campaign
+GET http://localhost:8000/api/total-by-campaign
+Accept: application/json
+
