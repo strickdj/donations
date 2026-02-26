@@ -1,4 +1,4 @@
-### GET donors
+### GET donors listing
 GET http://localhost:8000/api/donors
 Accept: application/json
 
@@ -11,3 +11,20 @@ Accept: application/json
     "name": "John",
     "email": "john1@test.test"
 }
+
+### Patch donors
+PATCH http://localhost:8000/api/donors/2
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Jon"
+}
+
+### GET donor by id
+GET http://localhost:8000/api/donors/2
+Accept: application/json
+
+### DELETE donor by id
+DELETE http://localhost:8000/api/donors/2
+Accept: application/json

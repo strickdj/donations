@@ -9,4 +9,10 @@ class Donor extends Model
 {
     /** @use HasFactory<\Database\Factories\DonorFactory> */
     use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'email',
+        'phone',
+    ];
 }
