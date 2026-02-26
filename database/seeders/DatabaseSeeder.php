@@ -2,9 +2,12 @@
 
 namespace Database\Seeders;
 
+use App\Models\Campaign;
+use App\Models\Donor;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,11 +16,16 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        Donor::factory()->count(20)->create();
+        Campaign::factory()->count(5)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $admin = User::factory()->create([
+            'name' => 'admin',
+            'email' => 'admin@example.com',
+            'password' => Hash::make('secret'),
         ]);
+
+        $token = $admin->createToken('admin-token')->plainTextToken;
+        $this->command->info("Admin token: {$token}");
     }
 }
