@@ -1,0 +1,13 @@
+### GET donors
+GET http://localhost:8000/api/donors
+Accept: application/json
+
+### POST donors
+POST http://localhost:8000/api/donors
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "John",
+    "email": "john1@test.test"
+}
