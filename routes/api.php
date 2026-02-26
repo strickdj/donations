@@ -1,5 +1,6 @@
 <?php
 
+use App\Jobs\ProcessDonation;
 use App\Models\Campaign;
 use App\Models\Donation;
 use App\Models\Donor;
@@ -34,7 +35,7 @@ Route::post('/donors', function (Request $request) {
     $donor->save();
 
     return $donor->toJson();
-});
+})->middleware('auth:sanctum');
 
 /**
  * Update an existing donor
@@ -49,7 +50,7 @@ Route::patch('/donors/{id}', function (Request $request, $id) {
     $donor->update($validated);
 
     return $donor->toJson();
-});
+})->middleware('auth:sanctum');
 
 /**
  * Get a donor by id
@@ -68,7 +69,7 @@ Route::delete('/donors/{id}', function (Request $request, $id) {
     $donor->delete();
 
     return response('', 204);
-});
+})->middleware('auth:sanctum');
 
 /**
  * Campaign's listing
@@ -91,7 +92,7 @@ Route::post('/campaigns', function (Request $request) {
     $campaign->save();
 
     return $campaign->toJson();
-});
+})->middleware('auth:sanctum');
 
 /**
  * Update an existing campaign
@@ -107,7 +108,7 @@ Route::patch('/campaigns/{id}', function (Request $request, $id) {
     $campaign->update($validated);
 
     return $campaign->toJson();
-});
+})->middleware('auth:sanctum');
 
 /**
  * Get a campaign by id
@@ -126,7 +127,7 @@ Route::delete('/campaigns/{id}', function (Request $request, $id) {
     $campaign->delete();
 
     return response('', 204);
-});
+})->middleware('auth:sanctum');
 
 /**
  * Create new donation
@@ -156,8 +157,10 @@ Route::post('/donations', function (Request $request) {
 
     $donation->save();
 
+    ProcessDonation::dispatch($donation);
+
     return $donation->toJson();
-});
+})->middleware('auth:sanctum');
 
 /**
  * Top 5 Donors in the last 30 days

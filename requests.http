@@ -6,6 +6,7 @@ Accept: application/json
 POST http://localhost:8000/api/donors
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer 1|9brIjOAuuurxAAlstTf6oZx25L3y4sZHXq1uHRB5ddeae614
 
 {
     "name": "John",
@@ -16,6 +17,7 @@ Accept: application/json
 PATCH http://localhost:8000/api/donors/2
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer 1|9brIjOAuuurxAAlstTf6oZx25L3y4sZHXq1uHRB5ddeae614
 
 {
     "name": "Jon"
@@ -28,6 +30,7 @@ Accept: application/json
 ### DELETE donor by id
 DELETE http://localhost:8000/api/donors/2
 Accept: application/json
+Authorization: Bearer 1|9brIjOAuuurxAAlstTf6oZx25L3y4sZHXq1uHRB5ddeae614
 
 
 ### GET campaigns listing
@@ -38,6 +41,7 @@ Accept: application/json
 POST http://localhost:8000/api/campaigns
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer 1|9brIjOAuuurxAAlstTf6oZx25L3y4sZHXq1uHRB5ddeae614
 
 {
     "name":  "March Drive Campaign",
@@ -50,6 +54,7 @@ Accept: application/json
 PATCH http://localhost:8000/api/campaigns/2
 Content-Type: application/json
 Accept: application/json
+Authorization: Bearer 1|9brIjOAuuurxAAlstTf6oZx25L3y4sZHXq1uHRB5ddeae614
 
 {
     "goal_amount": 40000
@@ -62,16 +67,18 @@ Accept: application/json
 ### DELETE campaign by id
 DELETE http://localhost:8000/api/campaigns/2
 Accept: application/json
+Authorization: Bearer 1|9brIjOAuuurxAAlstTf6oZx25L3y4sZHXq1uHRB5ddeae614
 
 
 ### POST donations
 POST http://localhost:8000/api/donations
 Content-Type: application/json
+Authorization: Bearer 1|9brIjOAuuurxAAlstTf6oZx25L3y4sZHXq1uHRB5ddeae614
 Accept: application/json
 
 {
     "donor_id":  1,
-    "campaign_id": 1,
+    "campaign_id": 3,
     "amount": 3999,
     "method": "CARD"
 }
@@ -79,6 +86,7 @@ Accept: application/json
 ### POST donations without campaign
 POST http://localhost:8000/api/donations
 Content-Type: application/json
+Authorization: Bearer 1|9brIjOAuuurxAAlstTf6oZx25L3y4sZHXq1uHRB5ddeae614
 Accept: application/json
 
 {
@@ -95,4 +103,3 @@ Accept: application/json
 ### GET total donations by campaign
 GET http://localhost:8000/api/total-by-campaign
 Accept: application/json
-
