@@ -28,3 +28,37 @@ Accept: application/json
 ### DELETE donor by id
 DELETE http://localhost:8000/api/donors/2
 Accept: application/json
+
+
+### GET campaigns listing
+GET http://localhost:8000/api/campaigns
+Accept: application/json
+
+### POST campaigns
+POST http://localhost:8000/api/campaigns
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name":  "March Drive Campaign",
+    "goal_amount": 30000,
+    "starts_at": "2026-03-05",
+    "ends_at": "2026-04-05"
+}
+
+### Patch campaigns
+PATCH http://localhost:8000/api/campaigns/2
+Content-Type: application/json
+Accept: application/json
+
+{
+    "goal_amount": 40000
+}
+
+### GET campaign by id
+GET http://localhost:8000/api/campaigns/2
+Accept: application/json
+
+### DELETE campaign by id
+DELETE http://localhost:8000/api/campaigns/2
+Accept: application/json
