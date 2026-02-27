@@ -1,3 +1,81 @@
+# Laravel Project Setup Guide
+
+## Prerequisites
+
+Before getting started, ensure you have the following installed:
+
+- **Laravel Herd** (PHP 8.2+)
+- **Composer**
+- **Node.js 18+** (required for front-end tooling like Vite)
+- **MySQL** or **SQLite** database
+
+---
+
+## Quick Start (Laravel)
+
+1. Copy the example environment file:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+
+2. Install PHP dependencies:
+
+   ```bash
+   composer install
+   ```
+
+3. Generate the application key:
+
+   ```bash
+   php artisan key:generate
+   ```
+
+4. Run migrations and seed the database:
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+5. Run tests (optional but recommended):
+
+   ```bash
+   php artisan test
+   ```
+
+---
+
+## Front-End Setup (Vite/React/Vue)
+
+If your project uses Vite or a JavaScript framework:
+
+1. Install Node dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+> With Laravel Herd, the site will be available at a local `.test` domain. Make sure to adjust the `APP_URL` in your `.env` file accordingly.
+
+---
+
+## SQLite Tip
+
+1. Set the database connection in `.env`:
+
+   ```env
+   DB_CONNECTION=sqlite
+   ```
+
+
+
 # Example curl requests
 
 ---
