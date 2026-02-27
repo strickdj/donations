@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Donor;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
@@ -68,5 +69,83 @@ class DonorTest extends TestCase
         $response = $this->postJson('/api/donors', $payload);
 
         $response->assertStatus(401);
+    }
+
+    #[Test]
+    public function authenticated_user_can_update_a_donor(): void
+    {
+        $user = User::factory()->create();
+        Sanctum::actingAs($user);
+
+        $donor = Donor::factory()->create([
+            'name' => 'Original Name',
+            'email' => 'original@example.com',
+            'phone' => '111-222-3333',
+        ]);
+
+        $payload = [
+            'name' => 'Updated Name',
+            'email' => 'updated@example.com',
+            'phone' => '999-888-7777',
+        ];
+
+        $response = $this->patchJson("/api/donors/{$donor->id}", $payload);
+
+        $response->assertStatus(200);
+
+        $response->assertJsonFragment([
+            'name' => 'Updated Name',
+            'email' => 'updated@example.com',
+            'phone' => '999-888-7777',
+        ]);
+
+        $this->assertDatabaseHas('donors', [
+            'id' => $donor->id,
+            'name' => 'Updated Name',
+            'email' => 'updated@example.com',
+            'phone' => '999-888-7777',
+        ]);
+    }
+
+    #[Test]
+    public function it_returns_a_donor_by_id(): void
+    {
+        $donor = Donor::factory()->create([
+            'name' => 'Jane Doe',
+            'email' => 'jane@example.com',
+            'phone' => '555-1234',
+        ]);
+
+        $response = $this->getJson("/api/donors/{$donor->id}");
+
+        $response->assertStatus(200);
+
+        $response->assertJsonFragment([
+            'id' => $donor->id,
+            'name' => 'Jane Doe',
+            'email' => 'jane@example.com',
+            'phone' => '555-1234',
+        ]);
+    }
+
+    #[Test]
+    public function authenticated_user_can_delete_a_donor(): void
+    {
+        $user = User::factory()->create();
+        Sanctum::actingAs($user);
+
+        $donor = Donor::factory()->create([
+            'name' => 'To Be Deleted',
+            'email' => 'delete@example.com',
+            'phone' => '555-9999',
+        ]);
+
+        $response = $this->deleteJson("/api/donors/{$donor->id}");
+
+        $response->assertStatus(204);
+
+        $this->assertDatabaseMissing('donors', [
+            'id' => $donor->id,
+        ]);
     }
 }
